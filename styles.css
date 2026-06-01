@@ -1,0 +1,1060 @@
+/* ============================================================
+   HCI Course Portal — Premium dark theme  (no scroll animations)
+   ============================================================ */
+
+/* CSS variables: ek hi jagah saare colors/values. Yahan se badal kar
+   poori site ka look change ho jata hai. */
+:root {
+  --bg: #0b0f17;          /* page background (sabse gehra) */
+  --surface: #131925;     /* cards / panels */
+  --surface-2: #1a2230;   /* halka uthhaa hua surface */
+  --border: #232c3b;      /* lines / card borders */
+  --border-2: #324054;    /* numayan border */
+
+  --text: #eef3fa;        /* main text */
+  --muted: #9fadbf;       /* secondary text */
+  --faint: #6c7a8d;       /* labels / hints */
+
+  /* Do accent colors — inka gradient poori site ka "premium" feel deta hai */
+  --teal: #2dd4bf;
+  --indigo: #818cf8;
+  --violet: #a78bfa;
+  --grad: linear-gradient(120deg, #2dd4bf 0%, #6ee7d6 18%, #818cf8 60%, #a78bfa 100%);
+  --grad-soft: linear-gradient(120deg, rgba(45, 212, 191, 0.16), rgba(167, 139, 250, 0.16));
+
+  --accent: var(--teal);
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-line: rgba(129, 140, 248, 0.45);
+  --glow: 0 0 0 1px rgba(129, 140, 248, 0.25), 0 16px 40px rgba(45, 212, 191, 0.12);
+
+  --head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --wrap: 70rem;
+
+  --r: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  /* Layered radial glows (teal + violet) jo depth dete hain */
+  background:
+    radial-gradient(46% 38% at 12% -4%, rgba(45, 212, 191, 0.14), transparent 60%),
+    radial-gradient(42% 42% at 100% 8%, rgba(167, 139, 250, 0.13), transparent 60%),
+    radial-gradient(60% 50% at 50% 100%, rgba(129, 140, 248, 0.07), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;   /* scroll par glow apni jagah rahe */
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+em {
+  font-style: italic;
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1.1rem, 4vw, 2rem);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 999;
+  background: var(--teal);
+  color: #04201c;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--r);
+  font-weight: 600;
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 15, 23, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  font-family: var(--head);
+  font-weight: 700;
+}
+
+.brand-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: #051b1a;
+  background: var(--grad);                 /* gradient badge */
+  border-radius: var(--r);
+  box-shadow: 0 6px 18px rgba(45, 212, 191, 0.3);
+}
+
+.brand-name {
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+}
+
+.bar-nav {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.bar-nav a {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: var(--r);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.bar-nav a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+@media (max-width: 520px) {
+  .bar-nav a {
+    padding-inline: 0.55rem;
+  }
+}
+
+/* ============================================================
+   HERO / INSTRUCTOR  (centered, glowing)
+   ============================================================ */
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* Decorative blurred gradient blob hero ke peeche */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: 40rem;
+  height: 40rem;
+  transform: translateX(-50%);
+  background: var(--grad-soft);
+  filter: blur(90px);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  text-align: center;
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Photo ke gird gradient ring (glow) */
+.hero-photo {
+  position: relative;
+  padding: 5px;
+  border-radius: calc(var(--r-xl) + 5px);
+  background: var(--grad);
+  box-shadow: var(--glow);
+}
+
+.hero-photo img {
+  width: 100%;
+  max-width: 11.5rem;
+  height: auto;
+  border-radius: var(--r-xl);
+  border: 3px solid var(--bg);
+  background: var(--surface);
+}
+
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+}
+
+.hero-name {
+  font-family: var(--head);
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin-top: 0.9rem;
+  /* Gradient text */
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-role {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hero-mail {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.hero-mail:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+.hero-bio {
+  margin-top: 1.3rem;
+  max-width: 44rem;
+  color: var(--muted);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
+}
+
+.chip {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  padding: 0.5rem 1.15rem;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.chip:hover {
+  color: var(--teal);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+/* Hero stats strip */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.hero-stats > div {
+  flex: 1 1 7rem;
+  padding: 1rem 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(6px);
+}
+
+.hero-stats dt {
+  font-family: var(--head);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-stats dd {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ============================================================
+   SECTIONS (shared)
+   ============================================================ */
+.section {
+  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.head h2 {
+  font-family: var(--head);
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 0.4rem;
+}
+
+/* Heading ke neeche chhoti gradient line */
+.head h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.7rem;
+  background: var(--grad);
+  border-radius: 2px;
+}
+
+.mini-head {
+  font-family: var(--head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2rem 0 1.1rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: var(--r);
+  padding: 0.7rem 1.25rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.btn-fill {
+  color: #051b1a;
+  background: var(--grad);
+  border: none;
+  box-shadow: 0 8px 22px rgba(45, 212, 191, 0.28);
+}
+
+.btn-fill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(129, 140, 248, 0.38);
+  color: #051b1a;
+}
+
+.btn-line {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-2);
+}
+
+.btn-line:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+
+/* ---------- Facts ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 720px) {
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.fact {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.3rem 1.45rem;
+  overflow: hidden;
+}
+
+/* Card ke left par halki gradient patti */
+.fact::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--grad);
+}
+
+.fact-key {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 0.4rem;
+}
+
+.fact-val {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---------- Assessment grades ---------- */
+.grades {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .grades {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.grade {
+  text-align: center;
+  padding: 1.4rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.grade:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+}
+
+.grade b {
+  display: block;
+  font-family: var(--head);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.grade span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Final waala highlight — gradient number + glow */
+.grade--lead {
+  background: var(--grad-soft);
+  border-color: var(--accent-line);
+}
+
+.grade--lead b {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Accordion ---------- */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.accordion-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.accordion-item--open {
+  border-color: var(--accent-line);
+  box-shadow: var(--glow);
+}
+
+.accordion-heading {
+  margin: 0;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.35rem;
+  font-family: var(--head);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.accordion-trigger:hover {
+  color: var(--teal);
+}
+
+.accordion-trigger svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  color: var(--teal);
+  transition: transform 0.18s ease;
+}
+
+.accordion-item--open .accordion-trigger svg {
+  transform: rotate(180deg);
+}
+
+.accordion-panel {
+  padding: 0 1.35rem 1.25rem;
+}
+
+.accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion-panel p {
+  color: var(--muted);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Reading / project notes ---------- */
+.reads {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .reads {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .reads {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.read {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.4rem;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.read::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--grad);
+}
+
+.read:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+}
+
+.read p {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.read-tag {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text) !important;
+  margin-bottom: 0.4rem;
+}
+
+/* ============================================================
+   LECTURE ARCHIVE
+   ============================================================ */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .controls {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+.control label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  margin-bottom: 0.4rem;
+}
+
+.control select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-2)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232dd4bf' d='M6 8L1 3h10z'/%3E%3C/svg%3E")
+    no-repeat right 0.85rem center;
+  background-size: 10px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  padding: 0.65rem 2rem 0.65rem 0.85rem;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.18s ease;
+}
+
+.control select:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.control select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.search-field {
+  position: relative;
+}
+
+.search-field svg {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.search-field input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r);
+  padding: 0.65rem 0.85rem 0.65rem 2.4rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.search-field input::placeholder {
+  color: var(--faint);
+}
+
+.search-field input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tally {
+  font-size: 0.85rem;
+  color: var(--faint);
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Lecture cards grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.vid-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 1.5rem;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Card ke upar gradient patti (hover par poori chamakti hai) */
+.vid-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--grad);
+  opacity: 0.5;
+  transition: opacity 0.18s ease;
+}
+
+.vid-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-line);
+  box-shadow: var(--glow);
+}
+
+.vid-card:hover::before {
+  opacity: 1;
+}
+
+.vid-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.vid-no {
+  font-family: var(--head);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #051b1a;
+  background: var(--grad);
+  border-radius: var(--r);
+  padding: 0.25rem 0.65rem;
+}
+
+.vid-week {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.vid-title {
+  font-family: var(--head);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.vid-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+
+.vid-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.vid-date {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.vid-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.act {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.act svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.act-watch {
+  color: #051b1a;
+  background: var(--grad);
+  border: none;
+}
+
+.act-watch:hover {
+  transform: translateY(-2px);
+  color: #051b1a;
+}
+
+.act-slides {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-2);
+}
+
+.act-slides:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+
+/* ---------- Empty state ---------- */
+.empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border: 1.5px dashed var(--border-2);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+
+.empty-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.empty-hint {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--faint);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  padding-block: 2.25rem;
+  font-size: 0.85rem;
+  color: var(--faint);
+  text-align: center;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ------------------------------------------------------------
+   1) Hero load par enter hota hai (fade-up + photo pop-in).
+   2) Background blob halka float karta hai (continuous).
+   3) Sections/cards scroll par reveal hote hain (JS .is-visible).
+   ============================================================ */
+
+/* Neeche se fade + slide up */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Halka zoom-in (photo ke liye) */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero ke peeche gradient blob ka soft up-down float */
+@keyframes floatBlob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(26px);
+  }
+}
+
+/* ---- Hero entrance (page khulte hi, sirf ek baar) ---- */
+.hero-photo {
+  animation: popIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-inner > *:not(.hero-photo) {
+  animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Stagger: har child thodi der baad aata hai */
+.hero-inner > *:nth-child(2) { animation-delay: 0.08s; }
+.hero-inner > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-inner > *:nth-child(4) { animation-delay: 0.24s; }
+.hero-inner > *:nth-child(5) { animation-delay: 0.32s; }
+.hero-inner > *:nth-child(6) { animation-delay: 0.40s; }
+.hero-inner > *:nth-child(7) { animation-delay: 0.48s; }
+.hero-inner > *:nth-child(8) { animation-delay: 0.56s; }
+
+/* Blob continuously halka float karta hai */
+.hero::before {
+  animation: floatBlob 9s ease-in-out infinite;
+}
+
+/* ---- Scroll reveal ----
+   ".js" class hone par hi chhupate hain, taake JS off ho to content dikhe. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+/* JS jab element ko screen mein dekhe to yeh class lagti hai */
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Reduced motion: jin users ne motion kam karne ko kaha ho ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .hero-photo,
+  .hero-inner > *,
+  .hero::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

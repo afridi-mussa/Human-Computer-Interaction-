@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CSC 425-1 Human Computer Interaction — course outline, instructor profile, and 25 recorded lectures" />
+  <title>Human Computer Interaction — CSC 425-1</title>
+
+  <!-- "js" class lagao taake scroll-reveal animations sirf JavaScript on
+       hone par chalein (warna content shuru se chhupa reh jata). -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Google Fonts: Space Grotesk (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Saari styling is file mein hai -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+
+  <!-- Keyboard users ke liye: seedha content tak jaane ka link -->
+  <a href="#content" class="skip">Skip to content</a>
+
+  <!-- ====================================================================
+       TOP BAR  (dark, sticky)
+       ==================================================================== -->
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <!-- Logo + course code -->
+      <a href="#top" class="brand">
+        <span class="brand-dot">HCI</span>
+        <span class="brand-name">CSC&nbsp;425-1</span>
+      </a>
+      <!-- Section navigation -->
+      <nav class="bar-nav" aria-label="Main navigation">
+        <a href="#about">Instructor</a>
+        <a href="#outline">Outline</a>
+        <a href="#lectures">Lectures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <!-- ==================================================================
+         SECTION 1 — HERO / INSTRUCTOR  (center aligned)
+         ================================================================== -->
+    <section id="about" class="hero">
+      <div class="wrap hero-inner">
+        <!-- Instructor ki poori photo (crop nahi hoti) -->
+        <div class="hero-photo">
+          <img
+            src="images/instructor.png"
+            alt="Portrait of Khawaja Tahir Mahmood, course instructor"
+            width="413"
+            height="591"
+          />
+        </div>
+        <span class="tagline">Course Instructor</span>
+        <h1 class="hero-name">Khawaja Tahir Mahmood</h1>
+        <p class="hero-role">Lecturer · MS (Computer Science)</p>
+        <a class="hero-mail" href="mailto:khawajatahirmahmood@gmail.com">khawajatahirmahmood@gmail.com</a>
+        <p class="hero-bio">
+          Lecturer in the Department of Computer Science at the Federal Urdu University of Arts, Science &amp;
+          Technology, Islamabad since July 2009. He has taught Human Computer Interaction, Software Project Management,
+          Software Engineering, Object Oriented Software Engineering, and the Final Year Project at undergraduate and
+          graduate levels, originating the FYP course in 2014. He holds an MS in Computer Science from Mohammad Ali
+          Jinnah University (2004) and has published IEEE research in HCI, usability evaluation, software engineering,
+          and databases.
+        </p>
+        <!-- Yeh links nayi tab mein khulte hain (target="_blank") -->
+        <div class="hero-links">
+          <a class="chip" href="https://scholar.google.com/citations?hl=en&user=FfAUXzoAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="chip" href="https://www.linkedin.com/in/khawaja-tahir-8b1597302" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="chip" href="https://www.fuuastisb.edu.pk/Computer%20Science/Khawaja%20Tahir%20CV%202025.pdf" target="_blank" rel="noopener noreferrer">Resume / CV</a>
+        </div>
+
+        <!-- Course ke chhote stats — look ko richer banate hain -->
+        <dl class="hero-stats">
+          <div><dt>25</dt><dd>Lectures</dd></div>
+          <div><dt>11</dt><dd>Slide Decks</dd></div>
+          <div><dt>3</dt><dd>Credit Hours</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 2 — COURSE OUTLINE
+         ================================================================== -->
+    <section id="outline" class="section">
+      <div class="wrap">
+        <!-- Heading + outline download -->
+        <div class="head reveal">
+          <div>
+            <span class="tagline">Syllabus</span>
+            <h2>Course Outline</h2>
+          </div>
+          <!-- download attribute: file kholne ke bajaye download karta hai -->
+          <a href="pdfs/course-outline.docx" class="btn btn-fill" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Download Outline
+          </a>
+        </div>
+
+        <!-- Basic facts -->
+        <div class="facts reveal">
+          <div class="fact">
+            <p class="fact-key">Course Title</p>
+            <p class="fact-val">Human Computer Interaction</p>
+          </div>
+          <div class="fact">
+            <p class="fact-key">Credit Hours</p>
+            <p class="fact-val">3</p>
+          </div>
+          <div class="fact">
+            <p class="fact-key">Prerequisites</p>
+            <p class="fact-val">Software Engineering-1 · Proficient in Programming</p>
+          </div>
+        </div>
+
+        <!-- Assessment marks breakdown -->
+        <h3 class="mini-head">Assessment Weighting</h3>
+        <div class="grades reveal">
+          <div class="grade"><b>15%</b><span>Assignment</span></div>
+          <div class="grade"><b>5%</b><span>Quizzes</span></div>
+          <div class="grade"><b>30%</b><span>Midterm</span></div>
+          <div class="grade grade--lead"><b>50%</b><span>Final</span></div>
+        </div>
+
+        <!-- Collapsible panels — JS isko khulta/band karta hai -->
+        <div class="accordion reveal" data-accordion>
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-catalog" aria-expanded="false" aria-controls="panel-catalog">
+                <span>Catalog Description</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </h3>
+            <div id="panel-catalog" class="accordion-panel" role="region" aria-labelledby="acc-catalog" hidden>
+              <p>
+                Today it is increasingly important to make computer systems usable, useful and effective for both expert
+                and novice users. HCI aims to make systems easier to use, so people achieve their goals faster, with
+                fewer mistakes and greater satisfaction. It dictates how a system reacts, and how information is obtained
+                from and presented to the user.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-goals" aria-expanded="false" aria-controls="panel-goals">
+                <span>Course Goals</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+            </h3>
+            <div id="panel-goals" class="accordion-panel" role="region" aria-labelledby="acc-goals" hidden>
+              <p>
+                Students learn the fundamental concepts of human-computer interaction and User Centered Design by working
+                in teams on an interaction design project, supported by lectures, readings, and discussions. The course
+                builds skills in designing and evaluating interfaces — selecting the right media and interface styles for
+                different applications while accounting for usability.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Books / reference / project -->
+        <h3 class="mini-head">Reading &amp; Project Work</h3>
+        <div class="reads reveal">
+          <article class="read">
+            <p class="read-tag">Textbook</p>
+            <p>Dix, Finlay, Abowd &amp; Beale, <em>Human-Computer Interaction</em>, 2nd Edition, Prentice Hall.</p>
+          </article>
+          <article class="read">
+            <p class="read-tag">Reference</p>
+            <p>B. Shneiderman, <em>Designing the User Interface</em>, 3rd Edition, Addison Wesley · plus lecture slides.</p>
+          </article>
+          <article class="read">
+            <p class="read-tag">Lab Project</p>
+            <p>A major project applying usability principles, interface styles and metaphors — design &amp; evaluate a website.</p>
+          </article>
+          <article class="read">
+            <p class="read-tag">Assignment</p>
+            <p>One major programming assignment, built with any tool of the student's choice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 3 — LECTURE ARCHIVE  (search, filters, grid of cards)
+         ================================================================== -->
+    <section id="lectures" class="section">
+      <div class="wrap">
+        <div class="head reveal">
+          <div>
+            <span class="tagline">Resources</span>
+            <h2>Lecture Archive</h2>
+          </div>
+        </div>
+
+        <!-- Search + filters.
+             NOTE: yeh search SIRF lecture ke naam/topic mein dhoondti hai. -->
+        <div class="controls reveal">
+          <div class="control control--search">
+            <label for="global-search">Search lectures</label>
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input type="search" id="global-search" autocomplete="off" placeholder="Search by lecture name or topic…" />
+            </div>
+          </div>
+          <!-- Yeh teeno dropdown JavaScript khud lectures se bharti hai -->
+          <div class="control">
+            <label for="filter-week">Lecture</label>
+            <select id="filter-week"><option value="">All lectures</option></select>
+          </div>
+          <div class="control">
+            <label for="filter-date">Date</label>
+            <select id="filter-date"><option value="">All dates</option></select>
+          </div>
+          <div class="control">
+            <label for="filter-topic">Topic</label>
+            <select id="filter-topic"><option value="">All topics</option></select>
+          </div>
+          <!-- Search + filters ek click mein khaali -->
+          <button type="button" id="clear-filters" class="btn btn-line">Reset</button>
+        </div>
+
+        <!-- "Showing X of Y" yahan JS likhta hai -->
+        <p id="results-count" class="tally" aria-live="polite"></p>
+
+        <!-- Lecture cards yahan JavaScript se aati hain (shuru mein khaali) -->
+        <div id="lecture-list" class="grid" role="list" aria-label="Lecture resources"></div>
+
+        <!-- Jab kuch na mile to yeh dikhta hai -->
+        <div id="empty-state" class="empty hidden">
+          <p class="empty-title">No lectures match your search or filters.</p>
+          <p class="empty-hint">Try a different keyword or reset the filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="footer">
+      <div class="wrap">
+        <!-- Year JS se automatically bharta hai -->
+        <p>&copy; <span id="year"></span> · CSC 425-1 Human Computer Interaction · For academic use only.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Saari functionality (data, search, filters) is file mein -->
+  <script src="main.js" defer></script>
+</body>
+</html>
